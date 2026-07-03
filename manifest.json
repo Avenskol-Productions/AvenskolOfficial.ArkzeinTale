@@ -1,0 +1,21 @@
+{
+  "Group": "AvenskolOfficial",
+  "Name": "ArkzeinTale",
+  "Version": "1.0.0",
+  "Description": "Explore the realm of Arkzein, and learn of it's culture. Battle bandits, necromancers, and all sorts of foes as you explore this archaic realm!",
+  "Authors": [
+    {
+      "Name": "Avenkyr Pakacit",
+      "Email": "",
+      "Url": ""
+    }
+  ],
+  "Website": "",
+  "ServerVersion": ">=0.5.6 <0.6.0",
+  "Dependencies": {},
+  "OptionalDependencies": {},
+  "LoadBefore": {},
+  "DisabledByDefault": false,
+  "IncludesAssetPack": false,
+  "SubPlugins": []
+}

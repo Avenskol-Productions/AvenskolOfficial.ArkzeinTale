@@ -1,0 +1,61 @@
+{
+  "Type": "NoiseRange",
+  "Biomes": [
+    {
+      "Biome": "Arkzein_Desert_Badlands",
+      "Min": -1,
+      "Max": -0.82
+    },
+    {
+      "Biome": "Arkzein_Desert_Rocky",
+      "Min": -0.82,
+      "Max": -0.66
+    },
+    {
+      "Biome": "Arkzein_Desert_Sand",
+      "Min": -0.66,
+      "Max": -0.5
+    },
+    {
+      "Biome": "Arkzein_Savannah",
+      "Min": -0.5,
+      "Max": 0
+    },
+    {
+      "Biome": "Arkzein_Shore_Tropical",
+      "Min": 0,
+      "Max": 0.15
+    },
+    {
+      "Biome": "Arkzein_Ocean_Tropical",
+      "Min": 0.15,
+      "Max": 2
+    }
+  ],
+  "DefaultBiome": "Arkzein_Default",
+  "DefaultTransitionDistance": 32,
+  "MaxBiomeEdgeDistance": 32,
+  "Density": {
+    "Type": "Imported",
+    "Name": "Biome-Map"
+  },
+  "Framework": [
+    {
+      "Type": "DecimalConstants",
+      "Entries": [
+        {
+          "Name": "Base",
+          "Value": 100
+        },
+        {
+          "Name": "Water",
+          "Value": 100
+        },
+        {
+          "Name": "Bedrock",
+          "Value": 0
+        }
+      ]
+    }
+  ]
+}

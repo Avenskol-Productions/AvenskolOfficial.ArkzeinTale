@@ -1,0 +1,642 @@
+{
+  "$NodeId": "Biome-e24e5daf-dbc1-468c-aa4b-8175a5955181",
+  "Name": "Arkzein_Forest_Coniferous",
+  "Terrain": {
+    "$NodeId": "Terrain-f4f07f4f-e040-49d9-8933-35ff18ba1b09",
+    "Type": "DAOTerrain",
+    "Density": {
+      "$NodeId": "SumDensityNode-6e43fa1b-211f-4293-ae97-63adfc782ffc",
+      "Type": "Sum",
+      "Skip": false,
+      "Inputs": [
+        {
+          "$NodeId": "SimplexNoise2DDensityNode-f9003c71-0aa2-485a-a138-d170ddfd01f8",
+          "Type": "SimplexNoise2D",
+          "Skip": false,
+          "Lacunarity": 1,
+          "Persistence": 0.5,
+          "Octaves": 1,
+          "Scale": 300,
+          "Seed": "A"
+        },
+        {
+          "$NodeId": "Mix.Density-3c6e052e-f1da-40f1-8313-0d0ffa9a5490",
+          "Type": "Mix",
+          "Skip": false,
+          "Inputs": [
+            {
+              "$NodeId": "CurveMapper.Density-1f971abd-96a4-4489-bca5-0b4d42c33ab6",
+              "Type": "CurveMapper",
+              "Skip": false,
+              "Curve": {
+                "$NodeId": "ManualCurve-671002f6-2240-4fba-9ce6-b3e8bbb61ab2",
+                "Type": "Manual",
+                "Points": [
+                  {
+                    "$NodeId": "CurvePoint-4aeb74a2-2135-411c-a605-adccbb5d570e",
+                    "In": 25,
+                    "Out": 1
+                  },
+                  {
+                    "$NodeId": "CurvePoint-3348c95b-95f4-4a9d-bf02-95b0038a33e4",
+                    "In": 50,
+                    "Out": -1
+                  }
+                ]
+              },
+              "Inputs": [
+                {
+                  "$NodeId": "BaseHeight.Density-da702999-434d-4635-bbb4-db8437876af4",
+                  "Type": "BaseHeight",
+                  "Skip": false,
+                  "BaseHeightName": "Base",
+                  "Distance": true
+                }
+              ]
+            },
+            {
+              "$NodeId": "CurveMapper.Density-66aaaa0c-27fd-42b2-8133-ce21d9ea13ca",
+              "Type": "CurveMapper",
+              "Skip": false,
+              "Curve": {
+                "$NodeId": "ManualCurve-1607cb76-6347-43fa-8214-286963c2079f",
+                "Type": "Manual",
+                "Points": [
+                  {
+                    "$NodeId": "CurvePoint-6ac2f3e1-8222-42e4-bacf-60e312b17355",
+                    "In": 30,
+                    "Out": 1
+                  },
+                  {
+                    "$NodeId": "CurvePoint-5cab7079-6bf9-4925-afad-9fbf838f8e5c",
+                    "In": 45,
+                    "Out": -1
+                  }
+                ]
+              },
+              "Inputs": [
+                {
+                  "$NodeId": "BaseHeight.Density-15492c61-1dc9-48f6-9f07-6c1a9168409d",
+                  "Type": "BaseHeight",
+                  "Skip": false,
+                  "BaseHeightName": "Base",
+                  "Distance": true
+                }
+              ]
+            },
+            {
+              "$NodeId": "NormalizerDensityNode-0a83fd2a-d465-42c1-b957-139fb3c0d513",
+              "Type": "Normalizer",
+              "Skip": false,
+              "FromMin": 0,
+              "FromMax": 0.4,
+              "ToMin": 0,
+              "ToMax": 1,
+              "Inputs": [
+                {
+                  "$NodeId": "SimplexNoise2DDensityNode-15763a80-ee34-46c2-975d-1d83fa1939ea",
+                  "Type": "SimplexNoise2D",
+                  "Skip": false,
+                  "Lacunarity": 2,
+                  "Persistence": 0.5,
+                  "Octaves": 3,
+                  "Scale": 100,
+                  "Seed": "A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "MaterialProvider": {
+    "$NodeId": "SolidityMaterialProvider-2056bdf5-3552-4d3e-993d-18f52e1b9257",
+    "Type": "Solidity",
+    "Skip": false,
+    "Solid": {
+      "$NodeId": "QueueMaterialProvider-1ff20565-24b4-4cbd-b561-fbdc93850c88",
+      "Type": "Queue",
+      "Skip": false,
+      "Queue": [
+        {
+          "$NodeId": "SimpleHorizontalMaterialProvider-e7a2fd0f-9349-4fb9-b3d0-2051bb8f3f87",
+          "Type": "SimpleHorizontal",
+          "Skip": false,
+          "TopY": 1,
+          "TopBaseHeight": "Bedrock",
+          "BottomY": 0,
+          "BottomBaseHeight": "Bedrock",
+          "Material": {
+            "$NodeId": "ConstantMaterialProvider-e6ea29fa-fd63-4eb3-8a00-f38d56204222",
+            "Type": "Constant",
+            "Skip": false,
+            "Material": {
+              "$NodeId": "Material-77de9cb2-a41f-408d-a5d5-78dd78f1b61d",
+              "Solid": "Rock_Bedrock",
+              "SolidBottomUp": false
+            }
+          }
+        },
+        {
+          "$NodeId": "SimpleHorizontalMaterialProvider-635893b2-3b27-4970-9256-d0145152cd61",
+          "Type": "SimpleHorizontal",
+          "Skip": false,
+          "TopY": 50,
+          "TopBaseHeight": "Base",
+          "BottomY": 24,
+          "BottomBaseHeight": "Base",
+          "Material": {
+            "$NodeId": "SpaceAndDepthMaterialProvider-c7733caa-4255-45f1-ac91-fd120f91a814",
+            "Type": "SpaceAndDepth",
+            "Skip": false,
+            "LayerContext": "DEPTH_INTO_FLOOR",
+            "MaxExpectedDepth": 2,
+            "Layers": [
+              {
+                "$NodeId": "ConstantThicknessLayerSADMP-ac1901c4-ca31-4a46-927e-4cc905ca7063",
+                "Type": "ConstantThickness",
+                "Thickness": 1,
+                "Material": {
+                  "$NodeId": "ConstantMaterialProvider-e2ccf5e3-4e39-4c37-8343-1574ff2f5d3d",
+                  "Type": "Constant",
+                  "Skip": false,
+                  "Material": {
+                    "$NodeId": "Material-be747552-672d-4c8e-8a56-2b8fc55abeae",
+                    "Solid": "Soil_Grass",
+                    "SolidBottomUp": false
+                  }
+                }
+              },
+              {
+                "$NodeId": "ConstantThicknessLayerSADMP-ae8e0ff6-ff0c-4474-a47b-cc4465f34b7c",
+                "Type": "ConstantThickness",
+                "Thickness": 1,
+                "Material": {
+                  "$NodeId": "ConstantMaterialProvider-584502cb-575a-410f-a5bc-57c3da7cd4ab",
+                  "Type": "Constant",
+                  "Skip": false,
+                  "Material": {
+                    "$NodeId": "Material-549cccb6-8b35-4b4d-a30d-eee7e99d9f46",
+                    "Solid": "Soil_Dirt",
+                    "SolidBottomUp": false
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$NodeId": "WeightedMaterialProvider-aeba1367-5e4a-47af-8502-7e8ea0e8a328",
+          "Type": "Weighted",
+          "Skip": false,
+          "SkipChance": 0,
+          "WeightedMaterials": [
+            {
+              "$NodeId": "WeightedMaterial-7f2ba0f3-3ad6-4f18-92cb-484b454df519",
+              "Weight": 1.5,
+              "Material": {
+                "$NodeId": "ConstantMaterialProvider-e11b6b0a-da20-4c79-892f-112a37009e45",
+                "Type": "Constant",
+                "Skip": false,
+                "Material": {
+                  "$NodeId": "Material-445b8755-c406-4743-ae96-baef8a9552d0",
+                  "Solid": "Soil_Dirt",
+                  "SolidBottomUp": false
+                }
+              }
+            },
+            {
+              "$NodeId": "WeightedMaterial-609b0b1d-68fa-4137-ba3d-1f4381e2072e",
+              "Weight": 1,
+              "Material": {
+                "$NodeId": "ConstantMaterialProvider-43e6a488-a4b8-434b-9669-026e47d4a7df",
+                "Type": "Constant",
+                "Skip": false,
+                "Material": {
+                  "$NodeId": "Material-5e5b1653-9977-40b2-bd04-6991aa71d1b8",
+                  "Solid": "Rock_Stone",
+                  "SolidBottomUp": false
+                }
+              }
+            },
+            {
+              "$NodeId": "WeightedMaterial-1c276a30-d82d-49ad-9b58-c847c64c59c9",
+              "Weight": 0.5,
+              "Material": {
+                "$NodeId": "ConstantMaterialProvider-e227180e-033c-40c3-8664-fc7dc74b8606",
+                "Type": "Constant",
+                "Skip": false,
+                "Material": {
+                  "$NodeId": "Material-a62466bf-ee46-4453-8526-1cca8b4e2d2a",
+                  "Solid": "Soil_Gravel",
+                  "SolidBottomUp": false
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "Empty": {
+      "$NodeId": "QueueMaterialProvider-6f67126b-8e70-4a1c-b07f-4655a6f8264e",
+      "Type": "Queue",
+      "Skip": false,
+      "Queue": [
+        {
+          "$NodeId": "SimpleHorizontalMaterialProvider-f4f388c0-a3da-417a-86ab-8f615142d591",
+          "Type": "SimpleHorizontal",
+          "Skip": false,
+          "TopY": 25,
+          "TopBaseHeight": "Water",
+          "BottomY": 0,
+          "BottomBaseHeight": "Bedrock",
+          "Material": {
+            "$NodeId": "ConstantMaterialProvider-564c95ba-c068-4d30-871f-576d57ce1e82",
+            "Type": "Constant",
+            "Skip": false,
+            "Material": {
+              "$NodeId": "Material-28bcfa17-2b04-4957-a786-f7245c7e57fa",
+              "Fluid": "Water_Source",
+              "SolidBottomUp": false
+            }
+          }
+        },
+        {
+          "$NodeId": "ConstantMaterialProvider-4e89fad4-b4cb-42f9-8096-eb43f0a8f354",
+          "$Comment": "REQUIRED",
+          "Type": "Constant",
+          "Skip": false,
+          "Material": {
+            "$NodeId": "Material-85ecafb9-7995-4633-a16a-1e89724c0a1e",
+            "Solid": "Empty",
+            "SolidBottomUp": false
+          }
+        }
+      ]
+    }
+  },
+  "Props": [],
+  "EnvironmentProvider": {
+    "$NodeId": "Constant.EnvironmentProvider-9d435dc0-ffa2-4de6-886d-c6e8b54f3b44",
+    "Type": "Constant",
+    "Skip": false,
+    "Environment": "Env_Zone1_Forests_Coniferous"
+  },
+  "TintProvider": {
+    "$NodeId": "Constant.TintProvider-20fa68de-61e3-4ecc-aac3-9af55bc33e29",
+    "Type": "Constant",
+    "Skip": false,
+    "Color": "#67805D"
+  },
+  "Tags": {
+    "Template": []
+  },
+  "$NodeEditorMetadata": {
+    "$Nodes": {
+      "Biome-e24e5daf-dbc1-468c-aa4b-8175a5955181": {
+        "$Position": {
+          "$x": -4228,
+          "$y": -4226
+        },
+        "$Title": "[ROOT] Biome"
+      },
+      "Terrain-f4f07f4f-e040-49d9-8933-35ff18ba1b09": {
+        "$Position": {
+          "$x": -3357,
+          "$y": -5278
+        }
+      },
+      "SumDensityNode-6e43fa1b-211f-4293-ae97-63adfc782ffc": {
+        "$Position": {
+          "$x": -3081,
+          "$y": -5677
+        }
+      },
+      "SimplexNoise2DDensityNode-f9003c71-0aa2-485a-a138-d170ddfd01f8": {
+        "$Position": {
+          "$x": -2443,
+          "$y": -5885
+        }
+      },
+      "Mix.Density-3c6e052e-f1da-40f1-8313-0d0ffa9a5490": {
+        "$Position": {
+          "$x": -2480,
+          "$y": -5512
+        }
+      },
+      "CurveMapper.Density-1f971abd-96a4-4489-bca5-0b4d42c33ab6": {
+        "$Position": {
+          "$x": -1869,
+          "$y": -5699
+        }
+      },
+      "ManualCurve-671002f6-2240-4fba-9ce6-b3e8bbb61ab2": {
+        "$Position": {
+          "$x": -1255,
+          "$y": -5459
+        }
+      },
+      "CurvePoint-4aeb74a2-2135-411c-a605-adccbb5d570e": {
+        "$Position": {
+          "$x": -596,
+          "$y": -5476
+        }
+      },
+      "CurvePoint-3348c95b-95f4-4a9d-bf02-95b0038a33e4": {
+        "$Position": {
+          "$x": -590,
+          "$y": -5315
+        }
+      },
+      "BaseHeight.Density-da702999-434d-4635-bbb4-db8437876af4": {
+        "$Position": {
+          "$x": -1248,
+          "$y": -5721
+        }
+      },
+      "CurveMapper.Density-66aaaa0c-27fd-42b2-8133-ce21d9ea13ca": {
+        "$Position": {
+          "$x": -1872,
+          "$y": -5278
+        }
+      },
+      "ManualCurve-1607cb76-6347-43fa-8214-286963c2079f": {
+        "$Position": {
+          "$x": -1258,
+          "$y": -5039
+        }
+      },
+      "CurvePoint-6ac2f3e1-8222-42e4-bacf-60e312b17355": {
+        "$Position": {
+          "$x": -592,
+          "$y": -5151
+        }
+      },
+      "CurvePoint-5cab7079-6bf9-4925-afad-9fbf838f8e5c": {
+        "$Position": {
+          "$x": -593,
+          "$y": -4998
+        }
+      },
+      "BaseHeight.Density-15492c61-1dc9-48f6-9f07-6c1a9168409d": {
+        "$Position": {
+          "$x": -1251,
+          "$y": -5300
+        }
+      },
+      "NormalizerDensityNode-0a83fd2a-d465-42c1-b957-139fb3c0d513": {
+        "$Position": {
+          "$x": -1892,
+          "$y": -5107
+        }
+      },
+      "SimplexNoise2DDensityNode-15763a80-ee34-46c2-975d-1d83fa1939ea": {
+        "$Position": {
+          "$x": -1253,
+          "$y": -4876
+        }
+      },
+      "Constant.EnvironmentProvider-9d435dc0-ffa2-4de6-886d-c6e8b54f3b44": {
+        "$Position": {
+          "$x": -3336,
+          "$y": -2918
+        }
+      },
+      "Constant.TintProvider-20fa68de-61e3-4ecc-aac3-9af55bc33e29": {
+        "$Position": {
+          "$x": -3329,
+          "$y": -2706
+        }
+      },
+      "SolidityMaterialProvider-2056bdf5-3552-4d3e-993d-18f52e1b9257": {
+        "$Position": {
+          "$x": -3062,
+          "$y": -4081
+        }
+      },
+      "QueueMaterialProvider-1ff20565-24b4-4cbd-b561-fbdc93850c88": {
+        "$Position": {
+          "$x": -2419,
+          "$y": -4049
+        }
+      },
+      "SimpleHorizontalMaterialProvider-e7a2fd0f-9349-4fb9-b3d0-2051bb8f3f87": {
+        "$Position": {
+          "$x": -1755,
+          "$y": -4337
+        }
+      },
+      "ConstantMaterialProvider-e6ea29fa-fd63-4eb3-8a00-f38d56204222": {
+        "$Position": {
+          "$x": -1103,
+          "$y": -4336
+        }
+      },
+      "Material-77de9cb2-a41f-408d-a5d5-78dd78f1b61d": {
+        "$Position": {
+          "$x": -470,
+          "$y": -4322
+        }
+      },
+      "SimpleHorizontalMaterialProvider-635893b2-3b27-4970-9256-d0145152cd61": {
+        "$Position": {
+          "$x": -1748,
+          "$y": -4004
+        }
+      },
+      "SpaceAndDepthMaterialProvider-c7733caa-4255-45f1-ac91-fd120f91a814": {
+        "$Position": {
+          "$x": -1128,
+          "$y": -4031
+        }
+      },
+      "ConstantThicknessLayerSADMP-ac1901c4-ca31-4a46-927e-4cc905ca7063": {
+        "$Position": {
+          "$x": -498,
+          "$y": -4028
+        }
+      },
+      "ConstantMaterialProvider-e2ccf5e3-4e39-4c37-8343-1574ff2f5d3d": {
+        "$Position": {
+          "$x": -69,
+          "$y": -4081
+        }
+      },
+      "Material-be747552-672d-4c8e-8a56-2b8fc55abeae": {
+        "$Position": {
+          "$x": 550,
+          "$y": -4110
+        }
+      },
+      "ConstantThicknessLayerSADMP-ae8e0ff6-ff0c-4474-a47b-cc4465f34b7c": {
+        "$Position": {
+          "$x": -484,
+          "$y": -3908
+        }
+      },
+      "ConstantMaterialProvider-584502cb-575a-410f-a5bc-57c3da7cd4ab": {
+        "$Position": {
+          "$x": -49,
+          "$y": -3943
+        }
+      },
+      "Material-549cccb6-8b35-4b4d-a30d-eee7e99d9f46": {
+        "$Position": {
+          "$x": 587,
+          "$y": -3960
+        }
+      },
+      "WeightedMaterialProvider-aeba1367-5e4a-47af-8502-7e8ea0e8a328": {
+        "$Position": {
+          "$x": -1767,
+          "$y": -3681
+        }
+      },
+      "WeightedMaterial-7f2ba0f3-3ad6-4f18-92cb-484b454df519": {
+        "$Position": {
+          "$x": -1082,
+          "$y": -3795
+        }
+      },
+      "ConstantMaterialProvider-e11b6b0a-da20-4c79-892f-112a37009e45": {
+        "$Position": {
+          "$x": -651,
+          "$y": -3788
+        }
+      },
+      "Material-445b8755-c406-4743-ae96-baef8a9552d0": {
+        "$Position": {
+          "$x": -13,
+          "$y": -3785
+        }
+      },
+      "WeightedMaterial-609b0b1d-68fa-4137-ba3d-1f4381e2072e": {
+        "$Position": {
+          "$x": -1073,
+          "$y": -3683
+        }
+      },
+      "ConstantMaterialProvider-43e6a488-a4b8-434b-9669-026e47d4a7df": {
+        "$Position": {
+          "$x": -648,
+          "$y": -3643
+        }
+      },
+      "Material-5e5b1653-9977-40b2-bd04-6991aa71d1b8": {
+        "$Position": {
+          "$x": -10,
+          "$y": -3640
+        }
+      },
+      "WeightedMaterial-1c276a30-d82d-49ad-9b58-c847c64c59c9": {
+        "$Position": {
+          "$x": -1066,
+          "$y": -3567
+        }
+      },
+      "ConstantMaterialProvider-e227180e-033c-40c3-8664-fc7dc74b8606": {
+        "$Position": {
+          "$x": -656,
+          "$y": -3490
+        }
+      },
+      "Material-a62466bf-ee46-4453-8526-1cca8b4e2d2a": {
+        "$Position": {
+          "$x": -18,
+          "$y": -3487
+        }
+      },
+      "QueueMaterialProvider-6f67126b-8e70-4a1c-b07f-4655a6f8264e": {
+        "$Position": {
+          "$x": -2072,
+          "$y": -3310
+        }
+      },
+      "SimpleHorizontalMaterialProvider-f4f388c0-a3da-417a-86ab-8f615142d591": {
+        "$Position": {
+          "$x": -1410,
+          "$y": -3421
+        }
+      },
+      "ConstantMaterialProvider-564c95ba-c068-4d30-871f-576d57ce1e82": {
+        "$Position": {
+          "$x": -716,
+          "$y": -3327
+        }
+      },
+      "Material-28bcfa17-2b04-4957-a786-f7245c7e57fa": {
+        "$Position": {
+          "$x": -88,
+          "$y": -3330
+        }
+      },
+      "ConstantMaterialProvider-4e89fad4-b4cb-42f9-8096-eb43f0a8f354": {
+        "$Position": {
+          "$x": -1421,
+          "$y": -3118
+        }
+      },
+      "Material-85ecafb9-7995-4633-a16a-1e89724c0a1e": {
+        "$Position": {
+          "$x": -762,
+          "$y": -3158
+        }
+      },
+      "ConstantThicknessLayerSADMP-ffee578c-0405-48a7-9bd6-854851bbec79": {
+        "$Position": {
+          "$x": -191,
+          "$y": -4210
+        }
+      }
+    },
+    "$FloatingNodes": [
+      {
+        "$NodeId": "ConstantThicknessLayerSADMP-ffee578c-0405-48a7-9bd6-854851bbec79",
+        "Type": "ConstantThickness",
+        "Thickness": 1
+      }
+    ],
+    "$Links": {},
+    "$Groups": [
+      {
+        "$Position": {
+          "$x": -3124.9375,
+          "$y": -5941.875
+        },
+        "$width": 2956.375,
+        "$height": 1456.5625,
+        "$name": "Base"
+      },
+      {
+        "$Position": {
+          "$x": 6734.1875,
+          "$y": -6390.0625
+        },
+        "$width": 4014,
+        "$height": 2337.5625,
+        "$name": "2D"
+      },
+      {
+        "$Position": {
+          "$x": -1809.75,
+          "$y": -4425.5
+        },
+        "$width": 2474.6875,
+        "$height": 422.6875,
+        "$name": "Bedrock"
+      },
+      {
+        "$Position": {
+          "$x": -3090.25,
+          "$y": -4495.375
+        },
+        "$width": 4776.875,
+        "$height": 1549.4375,
+        "$name": "Main Materials"
+      }
+    ],
+    "$Comments": [],
+    "$WorkspaceID": "HytaleGenerator - Biome"
+  }
+}

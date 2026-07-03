@@ -1,0 +1,151 @@
+{
+  "Type": "NoiseRange",
+  "DefaultBiome": "Arkzein_Default",
+  "DefaultTransitionDistance": 32,
+  "MaxBiomeEdgeDistance": 32,
+  "Density": {
+    "Type": "Imported",
+    "Name": "Biome-Map"
+  },
+  "Framework": [
+    {
+      "Type": "DecimalConstants",
+      "Entries": [
+        {
+          "Name": "Base",
+          "Value": 100
+        },
+        {
+          "Name": "Water",
+          "Value": 100
+        },
+        {
+          "Name": "Bedrock",
+          "Value": 0
+        }
+      ]
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Arkzein_Forest_Broadleaf",
+      "Min": -1,
+      "Max": -0.82
+    },
+    {
+      "Biome": "Arkzein_Forest_Coniferous",
+      "Min": -0.82,
+      "Max": -0.66
+    },
+    {
+      "Biome": "Arkzein_Shrubland",
+      "Min": -0.66,
+      "Max": -0.5
+    },
+    {
+      "Biome": "Arkzein_Grassland",
+      "Min": -0.5,
+      "Max": 0
+    },
+    {
+      "Biome": "Arkzein_Shore_Temperate",
+      "Min": 0,
+      "Max": 0.15
+    },
+    {
+      "Biome": "Arkzein_Ocean_Temperate",
+      "Min": 0.15,
+      "Max": 2
+    },
+    {
+      "Min": 2,
+      "Max": 2.82,
+      "Biome": "Arkzein_Desert_Badlands"
+    },
+    {
+      "Min": 2.82,
+      "Max": 3.48,
+      "Biome": "Arkzein_Desert_Rocky"
+    },
+    {
+      "Min": 3.48,
+      "Max": 3.98,
+      "Biome": "Arkzein_Desert_Sand"
+    },
+    {
+      "Min": 3.98,
+      "Max": 4.98,
+      "Biome": "Arkzein_Savannah"
+    },
+    {
+      "Biome": "Arkzein_Shore_Tropical",
+      "Min": 4.98,
+      "Max": 5.13
+    },
+    {
+      "Min": 5.13,
+      "Biome": "Arkzein_Ocean_Tropical",
+      "Max": 7.13
+    },
+    {
+      "Min": 7.13,
+      "Max": 7.95,
+      "Biome": "Arkzein_Mountains"
+    },
+    {
+      "Min": 7.95,
+      "Biome": "Arkzein_Swamp_Freshwater",
+      "Max": 8.61
+    },
+    {
+      "Min": 8.61,
+      "Biome": "Arkzein_Marsh_Freshwater",
+      "Max": 9.11
+    },
+    {
+      "Min": 9.11,
+      "Max": 10.11,
+      "Biome": "Arkzein_Marsh_Saltwater"
+    },
+    {
+      "Min": 10.11,
+      "Biome": "Arkzein_Swamp_Saltwater",
+      "Max": 10.26
+    },
+    {
+      "Min": 10.26,
+      "Max": 10.56,
+      "Biome": "Arkzein_Shore_Tropical"
+    },
+    {
+      "Min": 10.56,
+      "Max": 12.56,
+      "Biome": "Arkzein_Ocean_Tropical"
+    },
+    {
+      "Min": 12.56,
+      "Max": 13.38,
+      "Biome": "Arkzein_Glacier"
+    },
+    {
+      "Biome": "Arkzein_Forest_Taiga",
+      "Min": 13.38,
+      "Max": 14.04
+    },
+    {
+      "Min": 14.04,
+      "Biome": "Arkzein_Tundra",
+      "Max": 14.06
+    },
+    {
+      "Min": 14.06,
+      "Biome": "Arkzein_Shore_Arctic",
+      "Max": 15.06
+    },
+    {
+      "Min": 15.06,
+      "Max": 17.06,
+      "Biome": "Arkzein_Ocean_Arctic"
+    }
+  ]
+}

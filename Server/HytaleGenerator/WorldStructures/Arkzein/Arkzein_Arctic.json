@@ -1,0 +1,56 @@
+{
+  "Type": "NoiseRange",
+  "Biomes": [
+    {
+      "Biome": "Arkzein_Glacier",
+      "Min": -1,
+      "Max": -0.82
+    },
+    {
+      "Biome": "Arkzein_Forest_Taiga",
+      "Min": -0.82,
+      "Max": -0.66
+    },
+    {
+      "Biome": "Arkzein_Tundra",
+      "Min": -0.66,
+      "Max": -0.2
+    },
+    {
+      "Biome": "Arkzein_Shore_Arctic",
+      "Min": -0.2,
+      "Max": 0
+    },
+    {
+      "Biome": "Arkzein_Ocean_Arctic",
+      "Min": 0,
+      "Max": 2.15
+    }
+  ],
+  "DefaultBiome": "Arkzein_Default",
+  "DefaultTransitionDistance": 32,
+  "MaxBiomeEdgeDistance": 32,
+  "Density": {
+    "Type": "Imported",
+    "Name": "Biome-Map"
+  },
+  "Framework": [
+    {
+      "Type": "DecimalConstants",
+      "Entries": [
+        {
+          "Name": "Base",
+          "Value": 100
+        },
+        {
+          "Name": "Water",
+          "Value": 100
+        },
+        {
+          "Name": "Bedrock",
+          "Value": 0
+        }
+      ]
+    }
+  ]
+}
